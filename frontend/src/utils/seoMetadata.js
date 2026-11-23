@@ -33,6 +33,69 @@ import { localizePath } from '../i18n/paths.js';
 const DOMAIN = 'https://www.vedicpanditji.com';
 const DEFAULT_IMAGE = `${DOMAIN}/images/vedicpanditji-logo.png`;
 
+// Optimized high-intent SEO titles for individual puja services (50–65 chars, strictly < 70 chars)
+const SERVICE_SEO_TITLES = {
+  'satyanarayan-puja': 'Satyanarayan Puja & Katha | Book Vedic Pandit | VedicPanditji',
+  'griha-pravesh': 'Griha Pravesh Puja Booking | Vedic Pandit | VedicPanditji',
+  'bhoomi-puja': 'Bhoomi Puja & Groundbreaking | Book Vedic Pandit | VedicPanditji',
+  'office-opening-puja': 'Office Opening Puja Booking | Vedic Pandit | VedicPanditji',
+  'mahalaxmi-puja': 'Mahalaxmi Puja & Kanakdhara | Book Vedic Pandit | VedicPanditji',
+  'saraswati-puja': 'Saraswati Puja for Wisdom | Book Vedic Pandit | VedicPanditji',
+  'ganesh-sthapana-visarjan': 'Ganesh Sthapana & Visarjan Puja | Vedic Pandit | VedicPanditji',
+  'annaprashan-puja': 'Annaprashan Puja (First Rice) | Vedic Pandit | VedicPanditji',
+  'mundan-or-chudakarana-ceremony': 'Mundan Sanskar Ceremony | Book Vedic Pandit | VedicPanditji',
+  'namkaran-puja': 'Namkaran Sanskar (Naming) | Book Vedic Pandit | VedicPanditji',
+  'godh-bharai-puja-baby-shower': 'Godh Bharai (Baby Shower) Puja | Vedic Pandit | VedicPanditji',
+  'yagnopavit-sanskar': 'Yagnopavit Sanskar (Janeu) | Book Vedic Pandit | VedicPanditji',
+  'shuddhikaran-puja': 'Shuddhikaran Puja (Purification) | Vedic Pandit | VedicPanditji',
+  'brihaspati-vrat-udyapan-puja': 'Brihaspati Vrat Udyapan Puja | Vedic Pandit | VedicPanditji',
+  'solah-somvar-udyapan-puja': 'Solah Somvar Udyapan Puja | Book Vedic Pandit | VedicPanditji',
+  'ekadashi-vrat-udyapan-puja': 'Ekadashi Vrat Udyapan Puja | Book Vedic Pandit | VedicPanditji',
+  'kuber-upasana-puja': 'Kuber Upasana Puja for Wealth | Vedic Pandit | VedicPanditji',
+  'vishwakarma-puja': 'Vishwakarma Puja for Tools | Book Vedic Pandit | VedicPanditji',
+  'new-vehicle-puja': 'New Vehicle Puja (Vahan Puja) | Vedic Pandit | VedicPanditji',
+  'rudrabhishek-puja': 'Rudrabhishek Puja & Shiv Abhishek | Vedic Pandit | VedicPanditji',
+  'ganapathi-havan': 'Maha Ganapathi Havan Booking | Vedic Pandit | VedicPanditji',
+  'navagraha-havan': 'Navagraha Shanti Havan | Book Vedic Pandit | VedicPanditji',
+  'chandi-havan': 'Maha Chandi Havan & Saptashati | Vedic Pandit | VedicPanditji',
+  'mrityunjaya-havan': 'Maha Mrityunjaya Havan | Book Vedic Pandit | VedicPanditji',
+  'ayush-havan': 'Ayush Havan for Longevity | Book Vedic Pandit | VedicPanditji',
+  'dhanvantri-havan': 'Dhanvantri Havan for Health | Vedic Pandit | VedicPanditji',
+  'rudra-havan': 'Rudra Havan Fire Ceremony | Book Vedic Pandit | VedicPanditji',
+  'gayatri-havan': 'Gayatri Havan Purification | Book Vedic Pandit | VedicPanditji',
+  'laxmi-kubera-havan': 'Laxmi Kubera Havan for Wealth | Vedic Pandit | VedicPanditji',
+  'sudarshan-havan': 'Sudarshan Havan for Protection | Vedic Pandit | VedicPanditji',
+  'sri-sukta-havan': 'Sri Sukta Havan Devi Invocation | Vedic Pandit | VedicPanditji',
+  'maha-mrityunjaya-jaap': 'Maha Mrityunjaya Jaap | Book Vedic Pandit | VedicPanditji',
+  'gayatri-mantra-jaap': 'Gayatri Mantra Anushthan & Jaap | Vedic Pandit | VedicPanditji',
+  'santan-gopal-mantra-jaap': 'Santan Gopal Mantra Jaap | Book Vedic Pandit | VedicPanditji',
+  'navagraha-graha-shanti-jaap': 'Navagraha Graha Shanti Jaap | Vedic Pandit | VedicPanditji',
+  'kaal-sarp-dosh-puja': 'Kaal Sarp Dosh Nivaran Puja | Vedic Pandit | VedicPanditji',
+  'gand-mool-nakshatra-shanti-puja': 'Gand Mool Nakshatra Shanti Puja | Pandit | VedicPanditji',
+  'guru-chandal-yoga-shanti': 'Guru Chandal Yoga Shanti Puja | Vedic Pandit | VedicPanditji',
+  'grahan-yog-shanti-puja': 'Grahan Yog Shanti Puja Nivaran | Vedic Pandit | VedicPanditji',
+  'sunderkand-path': 'Sunderkand Path Recitation | Book Vedic Pandit | VedicPanditji',
+  'akhand-ramayan-path': 'Akhand Ramayan Path (24-Hour) | Vedic Pandit | VedicPanditji',
+  'chandi-path-durga-saptashati-path': 'Chandi Path Durga Saptashati | Vedic Pandit | VedicPanditji',
+  'vishnu-sahasranam-path': 'Vishnu Sahasranam Path (1000 Names) | Pandit | VedicPanditji',
+  'lalitha-sahasranam-puja': 'Lalitha Sahasranam Puja | Book Vedic Pandit | VedicPanditji',
+  'garud-puran-path': 'Garud Puran Path Recitation | Book Vedic Pandit | VedicPanditji',
+  'vastu-shanti-puja': 'Vastu Shanti Puja & Havan | Book Vedic Pandit | VedicPanditji',
+  'graha-shanti-puja': 'Graha Shanti Puja & Navagraha | Vedic Pandit | VedicPanditji',
+  'vivah-marriage': 'Vivah (Hindu Wedding Sanskar) | Vedic Pandit | VedicPanditji',
+  'engagement-puja-sagai': 'Engagement Puja (Sagai) Booking | Vedic Pandit | VedicPanditji',
+  'roka-ceremony': 'Roka Ceremony & Sankalp | Book Vedic Pandit | VedicPanditji',
+  'haldi-ceremony': 'Traditional Haldi Ceremony Vidhi | Vedic Pandit | VedicPanditji',
+  'kumbh-vivah-for-female': 'Kumbh Vivah (Manglik Shanti) | Vedic Pandit | VedicPanditji',
+  'ark-vivah-for-male': 'Ark Vivah (Manglik Shanti) | Book Vedic Pandit | VedicPanditji',
+  'tulsi-vivah-puja': 'Tulsi Vivah Puja & Ekadashi | Book Vedic Pandit | VedicPanditji',
+  'pitru-paksha-mahalaya-shradh-puja': 'Pitru Paksha Shradh Puja | Book Vedic Pandit | VedicPanditji',
+  'amavasya-tarpan': 'Amavasya Tarpan & Gau Daan | Book Vedic Pandit | VedicPanditji',
+  'barsi-ceremony': 'Barsi Ceremony (Annual Shradh) | Vedic Pandit | VedicPanditji',
+  'mata-ki-chowki': 'Mata Ki Chowki & Akhand Jyot | Vedic Pandit | VedicPanditji',
+  'jagran-puja': 'Raat Ka Jagran & Bhajan Sandhya | Vedic Pandit | VedicPanditji'
+};
+
 /**
  * Returns complete English SEO metadata object for a given route and parameters
  */
@@ -93,7 +156,7 @@ function getEnglishSeoMetadata(route, params = {}) {
     const serviceId = params?.serviceId || 'satyanarayan-puja';
     const service = ALL_POOJA_SERVICES.find(s => s.id === serviceId) || ALL_POOJA_SERVICES[0];
 
-    const title = `${service.name} Booking | Vedic Pandit ji for Pooja Across India`;
+    const title = SERVICE_SEO_TITLES[service.id] || (service.name.length > 32 ? `${service.name} | VedicPanditji` : `${service.name} Booking | Vedic Pandit | VedicPanditji`);
     const description = service.shortDescription || `Book experienced North Indian Vedic Pandit for ${service.name}. Authentic Sanskrit vidhi, fluent Hindi Katha, and pure Vedic samagri options.`;
     const canonical = `${DOMAIN}/services/${service.id}`;
     const crumbs = generateBreadcrumbs('service', service);
