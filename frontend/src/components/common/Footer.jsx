@@ -526,6 +526,18 @@ export default function Footer() {
           <div className="footer-copyright-text">
             © {new Date().getFullYear()}{` ${t('footer.copyright')}`}
           </div>
+
+          <div className="footer-designed-by">
+            Designed &amp; developed by :{' '}
+            <a
+              href="https://nirosha.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-nirosha-link"
+            >
+              Team Nirosha ↗
+            </a>
+          </div>
         </div>
       </div>
 
@@ -595,6 +607,29 @@ export default function Footer() {
           color: #7E7A72;
           font-size: 12px;
           line-height: 1.6;
+        }
+
+        .footer-designed-by {
+          text-align: center;
+          color: #A09D94;
+          font-size: 12.5px;
+          line-height: 1.6;
+          margin-top: 2px;
+        }
+
+        .footer-nirosha-link {
+          color: var(--accent-gold, #E5B869);
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          font-weight: 600;
+          transition: color 0.18s ease;
+          display: inline-flex;
+          align-items: center;
+          gap: 2px;
+        }
+
+        .footer-nirosha-link:hover {
+          color: #FFFFFF;
         }
 
         .footer-bottom-link {
@@ -789,7 +824,7 @@ export default function Footer() {
             align-items: center !important;
             text-align: center !important;
             gap: 12px !important;
-            padding: 20px 0 32px !important;
+            padding: 20px 0 46px !important;
             font-size: 12px;
           }
 
@@ -821,6 +856,12 @@ export default function Footer() {
             color: #7E7A72;
             font-size: 11.5px;
             line-height: 1.6;
+          }
+
+          .footer-designed-by {
+            text-align: center !important;
+            font-size: 11.5px;
+            margin-top: 2px;
           }
         }
 

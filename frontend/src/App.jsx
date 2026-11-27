@@ -3,6 +3,7 @@ import { useApp } from './context/AppContext';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import BookingModal from './components/common/BookingModal';
+import WhatsAppBubble from './components/common/WhatsAppBubble';
 import Toast from './components/common/Toast';
 
 // Core Homepage (Synchronous for instant first paint and robust reliability)
@@ -150,6 +151,7 @@ export default function App() {
 
       {/* Global Interactive Elements */}
       {!isAdmin && <BookingModal />}
+      {!isAdmin && <WhatsAppBubble />}
       <Toast />
     </div>
   );
