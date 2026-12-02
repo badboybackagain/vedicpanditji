@@ -303,15 +303,18 @@ export default function LanguageSwitcher({ inDrawer = false }) {
           }
         }
 
-        @media (max-width: 400px) {
+        @media (max-width: 440px) {
           .vp-lang-btn {
-            padding: 4px 7px;
-            font-size: 11px;
+            padding: 4px 6px;
+            font-size: 10.5px;
             gap: 3px;
           }
           .vp-lang-icon {
-            width: 12px;
-            height: 12px;
+            width: 11px;
+            height: 11px;
+          }
+          .vp-lang-current-label {
+            font-size: 10.5px;
           }
           .vp-lang-chevron {
             display: none;

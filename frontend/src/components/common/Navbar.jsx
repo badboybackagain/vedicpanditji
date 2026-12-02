@@ -180,9 +180,11 @@ export default function Navbar() {
               type="button"
               onClick={() => openBookingModal()}
               className="vp-book-cta"
+              aria-label={t('nav.book-a-pandit')}
             >
               <CalendarCheck size={15} />
-              <span>{t('nav.book-a-pandit')}</span>
+              <span className="vp-book-cta-desktop">{t('nav.book-a-pandit')}</span>
+              <span className="vp-book-cta-mobile">{t('nav.book-short')}</span>
             </button>
 
             {/* Mobile Hamburger Toggle */}
@@ -507,6 +509,10 @@ export default function Navbar() {
           transform: translateY(-1.5px);
         }
 
+        .vp-book-cta-mobile {
+          display: none;
+        }
+
         /* Mobile Hamburger Toggle */
         .vp-mobile-toggle {
           display: none;
@@ -655,11 +661,16 @@ export default function Navbar() {
           .vp-center-nav {
             gap: 14px;
           }
-          .vp-phone-text {
-            display: none;
+          .vp-nav-link {
+            font-size: 13.5px;
           }
           .vp-phone-link {
-            padding: 7px 10px;
+            padding: 6px 10px;
+            font-size: 12px;
+          }
+          .vp-book-cta {
+            padding: 9px 16px;
+            font-size: 13px;
           }
         }
 
@@ -678,19 +689,36 @@ export default function Navbar() {
             display: none;
           }
           .vp-phone-link {
-            display: none;
+            display: flex;
+            padding: 6px 11px;
+            font-size: 12px;
+            gap: 5px;
           }
           .vp-mobile-toggle {
             display: flex;
           }
           .vp-brand-logo-img {
-            height: 38px;
-            max-width: 155px;
+            height: 36px;
+            max-width: 145px;
           }
           .vp-book-cta {
             padding: 8px 16px;
             font-size: 13px;
             gap: 6px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .vp-book-cta-desktop {
+            display: none;
+          }
+          .vp-book-cta-mobile {
+            display: inline;
+          }
+          .vp-phone-link {
+            padding: 5px 10px;
+            font-size: 11.5px;
+            gap: 4px;
           }
         }
 
@@ -702,61 +730,36 @@ export default function Navbar() {
             height: 58px;
           }
           .vp-navbar-container {
-            padding: 0 12px;
-            gap: 8px;
+            padding: 0 10px;
+            gap: 6px;
           }
           .vp-brand {
             flex-shrink: 1;
             min-width: 0;
           }
           .vp-brand-logo-img {
-            height: 32px;
-            max-width: 130px;
+            height: 29px;
+            max-width: 90px;
           }
           .vp-right-actions {
-            gap: 6px;
+            gap: 5px;
+            flex-shrink: 0;
+          }
+          .vp-phone-link {
+            padding: 5px 8px;
+            font-size: 11px;
+            gap: 4px;
+          }
+          .vp-phone-link svg {
+            width: 11px;
+            height: 11px;
             flex-shrink: 0;
           }
           .vp-book-cta {
-            padding: 7px 12px;
-            font-size: 12px;
-            gap: 5px;
+            padding: 6px 11px;
+            font-size: 11.5px;
+            gap: 4px;
             box-shadow: 0 2px 10px rgba(217, 79, 30, 0.25);
-          }
-          .vp-book-cta svg {
-            width: 13px;
-            height: 13px;
-          }
-          .vp-mobile-toggle {
-            width: 38px;
-            height: 38px;
-            min-width: 38px;
-            min-height: 38px;
-            padding: 4px;
-            border-radius: 8px;
-          }
-          .vp-mobile-toggle svg {
-            width: 20px;
-            height: 20px;
-          }
-        }
-
-        @media (max-width: 420px) {
-          .vp-navbar-container {
-            padding: 0 8px;
-            gap: 5px;
-          }
-          .vp-brand-logo-img {
-            height: 29px;
-            max-width: 115px;
-          }
-          .vp-right-actions {
-            gap: 4px;
-          }
-          .vp-book-cta {
-            padding: 6px 9px;
-            font-size: 11px;
-            gap: 4px;
           }
           .vp-book-cta svg {
             width: 12px;
@@ -767,6 +770,50 @@ export default function Navbar() {
             height: 35px;
             min-width: 35px;
             min-height: 35px;
+            padding: 4px;
+            border-radius: 8px;
+          }
+          .vp-mobile-toggle svg {
+            width: 19px;
+            height: 19px;
+          }
+        }
+
+        @media (max-width: 440px) {
+          .vp-navbar-container {
+            padding: 0 8px;
+            gap: 4px;
+          }
+          .vp-brand-logo-img {
+            height: 25px;
+            max-width: 72px;
+          }
+          .vp-right-actions {
+            gap: 4px;
+          }
+          .vp-phone-link {
+            padding: 4px 7px;
+            font-size: 10px;
+            gap: 3px;
+            letter-spacing: -0.01em;
+          }
+          .vp-phone-link svg {
+            width: 10px;
+            height: 10px;
+          }
+          .vp-book-cta {
+            padding: 5px 9px;
+            font-size: 11px;
+            gap: 3px;
+          }
+          .vp-book-cta svg {
+            display: none;
+          }
+          .vp-mobile-toggle {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            min-height: 32px;
             padding: 3px;
           }
           .vp-mobile-toggle svg {
@@ -775,23 +822,32 @@ export default function Navbar() {
           }
         }
 
-        @media (max-width: 350px) {
+        @media (max-width: 355px) {
+          .vp-navbar-container {
+            padding: 0 6px;
+            gap: 3px;
+          }
           .vp-brand-logo-img {
-            height: 26px;
-            max-width: 100px;
+            height: 22px;
+            max-width: 60px;
+          }
+          .vp-right-actions {
+            gap: 3px;
+          }
+          .vp-phone-link {
+            padding: 4px 5px;
+            font-size: 9.5px;
+            gap: 2px;
           }
           .vp-book-cta {
-            padding: 5px 7px;
+            padding: 4px 7px;
             font-size: 10.5px;
           }
-          .vp-book-cta svg {
-            display: none;
-          }
           .vp-mobile-toggle {
-            width: 33px;
-            height: 33px;
-            min-width: 33px;
-            min-height: 33px;
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            min-height: 30px;
           }
         }
       `}</style>
