@@ -112,17 +112,30 @@ export default function HeroSection() {
           right: 0,
           bottom: 0,
           width: '58%',
-          backgroundImage: 'url("/images/aesthetic-pooja.webp")',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center center',
-          backgroundRepeat: 'no-repeat',
           opacity: 0.95,
           maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 12%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,1) 85%)',
           WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.06) 12%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,1) 85%)',
           pointerEvents: 'none',
           zIndex: 1
         }}
-      />
+      >
+        <img
+          src="/images/aesthetic-pooja.webp"
+          alt=""
+          aria-hidden="true"
+          width="900"
+          height="502"
+          fetchPriority="high"
+          decoding="async"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center center',
+            display: 'block'
+          }}
+        />
+      </div>
 
       {/* Smooth warm ivory/cream gradient overlay transitioning into the left text area */}
       <div
