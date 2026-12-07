@@ -14,7 +14,27 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { prerender as reactPrerender } from 'react-dom/static';
 import { createServer } from 'vite';
+
+function installBrowserStubs(pathname, lang = 'en') {
+  const noop = () => {};
+  const mql = () => ({ matches: false, addEventListener: noop, removeEventListener: noop, addListener: noop, removeListener: noop });
+  const storage = { getItem: () => null, setItem: noop, removeItem: noop };
+  globalThis.window = {
+    location: { pathname, href: `https://www.vedicpanditji.com${pathname}`, search: '', hash: '', origin: 'https://www.vedicpanditji.com' },
+    addEventListener: noop, removeEventListener: noop, scrollTo: noop, matchMedia: mql,
+    innerWidth: 1280, innerHeight: 800, localStorage: storage, sessionStorage: storage,
+    history: { pushState: noop, replaceState: noop }, dataLayer: [], requestAnimationFrame: noop
+  };
+  globalThis.document = {
+    documentElement: { lang }, body: {}, head: { appendChild: noop }, title: '',
+    querySelector: () => null, querySelectorAll: () => [], getElementById: () => null,
+    createElement: () => ({ style: {}, setAttribute: noop }), addEventListener: noop, removeEventListener: noop
+  };
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -778,11 +798,25 @@ async function run() {
 
   const baseTemplate = fs.readFileSync(baseHtmlPath, 'utf8');
 
-  // Boot Vite SSR server to safely import all project data
+  // Boot Vite SSR server with GSAP stubs for exact React SSR rendering
   const vite = await createServer({
+    root: rootDir,
     server: { middlewareMode: true },
-    appType: 'custom'
+    appType: 'custom',
+    logLevel: 'error',
+    resolve: {
+      alias: [
+        { find: 'gsap/ScrollTrigger', replacement: path.join(rootDir, 'scripts/stubs/ScrollTrigger.js') },
+        { find: /^gsap$/, replacement: path.join(rootDir, 'scripts/stubs/gsap.js') }
+      ]
+    },
+    ssr: { noExternal: ['gsap'] }
   });
+
+  installBrowserStubs('/', 'en');
+  const { AppProvider } = await vite.ssrLoadModule('./src/context/AppContext.jsx');
+  const { default: App } = await vite.ssrLoadModule('./src/App.jsx');
+  const loadedLazyRoutes = new Set();
 
   const { BRAND_INFO, SERVICES } = await vite.ssrLoadModule('./src/data/vedicPanditData.js');
   const { MULTI_CITY_SEO_PAGES } = await vite.ssrLoadModule('./src/data/multiCitySeoData.js');
@@ -929,8 +963,18 @@ async function run() {
     ${meta.schema ? `<script type="application/ld+json">\n${JSON.stringify(meta.schema, null, 2)}\n    </script>` : ''}
     `;
 
-    // Generate crawlable semantic body
-    const bodyHtml = buildSemanticBody(page.route, page.params, sharedData, meta, lang);
+    // Render exact React component HTML (1:1 layout match, zero hydration layout shift)
+    let bodyHtml = '';
+    if (page.path !== '404') {
+      const ssrPath = localizePath(enPath, lang);
+      installBrowserStubs(ssrPath, lang);
+      const tree = () => React.createElement(AppProvider, null, React.createElement(App));
+      if (!loadedLazyRoutes.has(page.route)) {
+        await reactPrerender(tree());
+        loadedLazyRoutes.add(page.route);
+      }
+      bodyHtml = renderToString(tree());
+    }
 
     // Inject into template
     let html = baseTemplate;

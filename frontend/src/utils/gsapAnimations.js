@@ -28,130 +28,14 @@ export const ANIM_CONFIG = {
 };
 
 /**
- * Animate page entrance transition
+ * Above-the-fold page, navbar, and hero entrance animations are intentionally no-ops
+ * so SSR-rendered HTML matches React mount with zero layout shift (CLS = 0) and instant LCP.
  */
-export const animatePageEntrance = (target) => {
-  if (!target || isReducedMotion()) return null;
+export const animatePageEntrance = () => null;
 
-  return gsap.fromTo(
-    target,
-    { opacity: 0.85, y: 6 },
-    {
-      opacity: 1,
-      y: 0,
-      duration: 0.18,
-      ease: 'power2.out',
-      clearProps: 'opacity,transform'
-    }
-  );
-};
+export const animateNavbarEntrance = () => null;
 
-/**
- * Animate Navbar on initial page load
- */
-export const animateNavbarEntrance = (navbarElement) => {
-  if (!navbarElement || isReducedMotion()) return null;
-
-  return gsap.fromTo(
-    navbarElement,
-    { opacity: 0, y: -12 },
-    {
-      opacity: 1,
-      y: 0,
-      duration: 0.55,
-      ease: ANIM_CONFIG.ease,
-      clearProps: 'transform'
-    }
-  );
-};
-
-/**
- * Animate Hero section elements in a coordinated timeline
- */
-export const animateHeroSection = (container) => {
-  if (!container || isReducedMotion()) return null;
-
-  const tl = gsap.timeline({ defaults: { ease: ANIM_CONFIG.ease } });
-
-  // 1. Hero background subtle fade & soft depth
-  const bg = container.querySelector('.hero-image-overlay');
-  if (bg) {
-    tl.fromTo(
-      bg,
-      { opacity: 0, scale: 1.03 },
-      { opacity: 0.72, scale: 1, duration: 1.1, ease: 'power2.out' },
-      0
-    );
-  }
-
-  // 2. Trust badge
-  const badge = container.querySelector('.hero-trust-badge');
-  if (badge) {
-    tl.fromTo(
-      badge,
-      { opacity: 0, y: ANIM_CONFIG.smallY },
-      { opacity: 1, y: 0, duration: 0.45 },
-      0.1
-    );
-  }
-
-  // 3. Main title
-  const title = container.querySelector('.hero-main-title');
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: ANIM_CONFIG.subtleY },
-      { opacity: 1, y: 0, duration: 0.55 },
-      0.2
-    );
-  }
-
-  // 4. Subtitle / paragraph
-  const desc = container.querySelector('.hero-desc');
-  if (desc) {
-    tl.fromTo(
-      desc,
-      { opacity: 0, y: ANIM_CONFIG.smallY },
-      { opacity: 1, y: 0, duration: 0.5 },
-      0.3
-    );
-  }
-
-  // 5. CTA Buttons
-  const ctas = container.querySelectorAll('.hero-cta-btn');
-  if (ctas && ctas.length > 0) {
-    tl.fromTo(
-      ctas,
-      { opacity: 0, y: ANIM_CONFIG.smallY },
-      { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, clearProps: 'transform' },
-      0.4
-    );
-  }
-
-  // 6. Trust Checklist items
-  const trustItems = container.querySelectorAll('.hero-trust-item');
-  if (trustItems && trustItems.length > 0) {
-    tl.fromTo(
-      trustItems,
-      { opacity: 0, y: ANIM_CONFIG.smallY },
-      { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, clearProps: 'transform' },
-      0.5
-    );
-  }
-
-  // 7. Discovery Search Panel
-  const panel = container.querySelector('.hero-search-panel');
-  if (panel) {
-    tl.fromTo(
-      panel,
-      { opacity: 0, y: ANIM_CONFIG.subtleY },
-      { opacity: 1, y: 0, duration: 0.55, clearProps: 'transform' },
-      0.55
-    );
-  }
-
-  return tl;
-};
+export const animateHeroSection = () => null;
 
 /**
  * Attach ScrollTrigger reveals to cards and sections within a container
