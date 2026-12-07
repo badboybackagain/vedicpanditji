@@ -347,10 +347,12 @@ export default function HeroSection() {
             >
               {/* Puja Select */}
               <div>
-                <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '5px', letterSpacing: '0.04em' }}>
+                <label htmlFor="hero-pooja-select" style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '5px', letterSpacing: '0.04em' }}>
                   {t('home.hero.label-pooja')}
                 </label>
                 <select
+                  id="hero-pooja-select"
+                  aria-label={t('home.hero.label-pooja')}
                   value={selectedPujaId}
                   onChange={e => setSelectedPujaId(e.target.value)}
                   style={{
@@ -375,12 +377,14 @@ export default function HeroSection() {
 
               {/* City Select */}
               <div>
-                <label style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '5px', letterSpacing: '0.04em' }}>
+                <label htmlFor="hero-city-select" style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '5px', letterSpacing: '0.04em' }}>
                   {t('home.hero.label-city')}
                 </label>
                 <div style={{ position: 'relative' }}>
                   <MapPin size={15} style={{ position: 'absolute', left: '12px', top: '15px', color: 'var(--accent-saffron)' }} />
                   <select
+                    id="hero-city-select"
+                    aria-label={t('home.hero.label-city')}
                     value={selectedCity}
                     onChange={e => setSelectedCity(e.target.value)}
                     style={{

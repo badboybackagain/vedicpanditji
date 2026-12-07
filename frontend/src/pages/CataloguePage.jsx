@@ -137,6 +137,7 @@ export default function CataloguePage() {
             {/* City Selector */}
             <div>
               <select
+                aria-label={t('home.hero.label-city')}
                 value={displayCity}
                 onChange={e => {
                   const val = e.target.value;
@@ -164,6 +165,7 @@ export default function CataloguePage() {
             {/* Sort */}
             <div>
               <select
+                aria-label={t('catalogue.sort.a-z')}
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value)}
                 style={{
