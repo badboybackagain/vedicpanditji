@@ -48,22 +48,32 @@ export function prefetchRoute(route) {
 }
 
 /**
- * Prefetches high-traffic core routes during browser idle time
+ * Prefetches high-traffic core routes well after initial load so critical rendering
+ * and Lighthouse network dependency tree stay free of background chunk requests.
  */
 export function initIdlePrefetch() {
   if (typeof window === 'undefined') return;
 
-  const prefetchCore = () => {
-    prefetchRoute('catalogue');
-    prefetchRoute('service-detail');
-    prefetchRoute('about-us');
-    prefetchRoute('contact');
+  const schedulePrefetch = () => {
+    setTimeout(() => {
+      const prefetchCore = () => {
+        prefetchRoute('catalogue');
+        prefetchRoute('service-detail');
+        prefetchRoute('about-us');
+        prefetchRoute('contact');
+      };
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(prefetchCore, { timeout: 2000 });
+      } else {
+        prefetchCore();
+      }
+    }, 3500);
   };
 
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(prefetchCore, { timeout: 1500 });
+  if (document.readyState === 'complete') {
+    schedulePrefetch();
   } else {
-    setTimeout(prefetchCore, 1000);
+    window.addEventListener('load', schedulePrefetch, { once: true });
   }
 }
 
