@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { BRAND_INFO, CITIES, PUNE_LOCALITIES, TRADITIONS, SERVICES } from '../data/vedicPanditData';
 import { MULTI_CITY_SEO_PAGES } from '../data/multiCitySeoData';
 import { getLocationBySlug } from '../data/locations';
+import { getGuideBySlug } from '../data/guides/pujaGuidesData';
 import { submitEnquiryToWebhook } from '../services/webhookService';
 import { getSeoMetadata, applySeoMetadataToDom } from '../utils/seoMetadata';
 import { Analytics } from '../utils/analytics';
@@ -46,8 +47,7 @@ export function AppProvider({ children }) {
         return { route: 'location-detail', params: { slug: locMatch.slug } };
       }
 
-      // Legacy fallback
-      return { route: 'seo-landing', params: { slug } };
+      return { route: 'not-found', params: { missingPath: path } };
     }
 
     // 4. Programmatic Location Pages (/locations/:slug)
@@ -60,14 +60,22 @@ export function AppProvider({ children }) {
         decoded = rawSlug;
       }
       const slug = decoded.trim().replace(/[\s_]+/g, '-');
-      return { route: 'location-detail', params: { slug } };
+      const locMatch = getLocationBySlug(slug);
+      if (!locMatch) {
+        return { route: 'not-found', params: { missingPath: path } };
+      }
+      return { route: 'location-detail', params: { slug: locMatch.slug } };
     }
 
     // 5. Puja Guides Content Hub
     if (path === '/puja-guides') return { route: 'puja-guides-hub', params: {} };
     if (path.startsWith('/puja-guides/')) {
       const slug = path.replace('/puja-guides/', '');
-      return { route: 'puja-guide-detail', params: { slug } };
+      const guideMatch = getGuideBySlug(slug);
+      if (!guideMatch) {
+        return { route: 'not-found', params: { missingPath: path } };
+      }
+      return { route: 'puja-guide-detail', params: { slug: guideMatch.slug } };
     }
 
     // 6. Core Static Pages
@@ -87,17 +95,32 @@ export function AppProvider({ children }) {
   };
 
   const initialRoute = parseRouteFromLocation();
+  const initialIsNotFound = initialRoute.route === 'not-found';
   const parseLang = () => (typeof window === 'undefined' ? DEFAULT_LANG : splitLangPrefix(window.location.pathname).lang);
 
   // Navigation State
-  const [currentRoute, setCurrentRoute] = useState(initialRoute.route);
-  const [routeParams, setRouteParams] = useState(initialRoute.params);
-  const [lang, setLang] = useState(parseLang);
+  const [currentRoute, setCurrentRoute] = useState(initialIsNotFound ? 'home' : initialRoute.route);
+  const [routeParams, setRouteParams] = useState(initialIsNotFound ? {} : initialRoute.params);
+  const [lang, setLang] = useState(initialIsNotFound ? DEFAULT_LANG : parseLang);
+
+  // Redirect any unknown / 404 URL immediately to Homepage (/)
+  useEffect(() => {
+    if (initialIsNotFound && typeof window !== 'undefined') {
+      window.history.replaceState({ route: 'home', params: {} }, '', '/');
+    }
+  }, [initialIsNotFound]);
 
   // Synchronize browser history popstate (Back / Forward buttons)
   useEffect(() => {
     const handlePopState = () => {
       const parsed = parseRouteFromLocation();
+      if (parsed.route === 'not-found') {
+        setCurrentRoute('home');
+        setRouteParams({});
+        setLang(DEFAULT_LANG);
+        window.history.replaceState({ route: 'home', params: {} }, '', '/');
+        return;
+      }
       setCurrentRoute(parsed.route);
       setRouteParams(parsed.params);
       setLang(parseLang());
@@ -168,31 +191,33 @@ export function AppProvider({ children }) {
 
   // Route Navigation Helper with History PushState
   const navigateTo = (route, params = {}) => {
-    try { prefetchRoute(route); } catch {}
-    setCurrentRoute(route);
-    setRouteParams(params);
+    const targetRoute = route === 'not-found' ? 'home' : route;
+    const targetParams = route === 'not-found' ? {} : params;
+
+    try { prefetchRoute(targetRoute); } catch {}
+    setCurrentRoute(targetRoute);
+    setRouteParams(targetParams);
     
     if (typeof window !== 'undefined') {
       let targetPath = '/';
-      if (route === 'catalogue' || route === 'services') targetPath = '/services';
-      else if (route === 'service-detail') targetPath = `/services/${params.serviceId || 'satyanarayan-puja'}`;
-      else if (route === 'location-detail') targetPath = `/locations/${params.slug || 'pandit-in-pune'}`;
-      else if (route === 'puja-guides-hub' || route === 'puja-guides') targetPath = '/puja-guides';
-      else if (route === 'puja-guide-detail') targetPath = `/puja-guides/${params.slug || 'griha-pravesh-puja-vidhi-guide'}`;
-      else if (route === 'about' || route === 'about-us') targetPath = '/about-us';
-      else if (route === 'how-it-works') targetPath = '/how-it-works';
-      else if (route === 'faqs') targetPath = '/faqs';
-      else if (route === 'contact') targetPath = '/contact';
-      else if (route === 'puja-materials') targetPath = '/puja-materials';
-      else if (route === 'temple-services') targetPath = '/temple-services';
-      else if (route === 'policies') targetPath = '/legal';
-      else if (route === 'sitemap') targetPath = '/sitemap';
-      else if (route === 'not-found') targetPath = '/404';
-      else if (route === 'seo-landing') targetPath = `/services/${params.slug || 'north-indian-pandit-in-pune'}`;
+      if (targetRoute === 'catalogue' || targetRoute === 'services') targetPath = '/services';
+      else if (targetRoute === 'service-detail') targetPath = `/services/${targetParams.serviceId || 'satyanarayan-puja'}`;
+      else if (targetRoute === 'location-detail') targetPath = `/locations/${targetParams.slug || 'pandit-in-pune'}`;
+      else if (targetRoute === 'puja-guides-hub' || targetRoute === 'puja-guides') targetPath = '/puja-guides';
+      else if (targetRoute === 'puja-guide-detail') targetPath = `/puja-guides/${targetParams.slug || 'griha-pravesh-puja-vidhi-guide'}`;
+      else if (targetRoute === 'about' || targetRoute === 'about-us') targetPath = '/about-us';
+      else if (targetRoute === 'how-it-works') targetPath = '/how-it-works';
+      else if (targetRoute === 'faqs') targetPath = '/faqs';
+      else if (targetRoute === 'contact') targetPath = '/contact';
+      else if (targetRoute === 'puja-materials') targetPath = '/puja-materials';
+      else if (targetRoute === 'temple-services') targetPath = '/temple-services';
+      else if (targetRoute === 'policies') targetPath = '/legal';
+      else if (targetRoute === 'sitemap') targetPath = '/sitemap';
+      else if (targetRoute === 'seo-landing') targetPath = `/services/${targetParams.slug || 'north-indian-pandit-in-pune'}`;
 
-      const localizedPath = localizePath(targetPath, lang);
+      const localizedPath = route === 'not-found' ? '/' : localizePath(targetPath, lang);
       if (window.location.pathname !== localizedPath) {
-        window.history.pushState({ route, params }, '', localizedPath);
+        window.history.pushState({ route: targetRoute, params: targetParams }, '', localizedPath);
       }
     }
 

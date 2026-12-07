@@ -946,8 +946,13 @@ async function run() {
     html = html.replace(/<meta\s+property="og:[^>]*>/gi, '');
     html = html.replace(/<meta\s+name="twitter:[^>]*>/gi, '');
 
+    // For 404.html, redirect bots (meta refresh) and browsers (inline script) immediately to /
+    const redirect404Tags = page.path === '404'
+      ? '\n    <meta http-equiv="refresh" content="0;url=/" />\n    <script>window.location.replace("/");</script>'
+      : '';
+
     // Inject head tags before </head>
-    html = html.replace('</head>', `${metaTags}${fontLink}\n  </head>`);
+    html = html.replace('</head>', `${redirect404Tags}${metaTags}${fontLink}\n  </head>`);
 
     // Inject semantic body into <div id="root"></div>
     html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);

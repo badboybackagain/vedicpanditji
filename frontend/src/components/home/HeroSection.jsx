@@ -220,7 +220,7 @@ export default function HeroSection() {
               {t('home.hero.title-authentic-vedic')}
             </div>
             
-            {/* Line 2: [Animated rotating keyword] and */}
+            {/* Line 2: [Animated rotating keyword] */}
             <div className="hero-title-line hero-title-line-2">
               <span className="rotating-keyword-wrapper">
                 <span
@@ -229,7 +229,6 @@ export default function HeroSection() {
                   {currentKeyword}
                 </span>
               </span>
-              <span className="hero-heading-and">{t('home.hero.title-and')}</span>
             </div>
 
             {/* Line 3: Ceremonies Across Major Cities */}
@@ -518,12 +517,6 @@ export default function HeroSection() {
           white-space: nowrap;
           margin-top: 2px;
           margin-bottom: 8px;
-        }
-
-        .hero-heading-and {
-          color: var(--text-main);
-          font-weight: 800;
-          display: inline-block;
         }
 
         .hero-title-line-3 {
