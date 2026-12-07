@@ -121,6 +121,8 @@ export default function HeroSection() {
       >
         <img
           src="/images/aesthetic-pooja.webp"
+          srcSet="/images/aesthetic-pooja-mobile.webp 540w, /images/aesthetic-pooja.webp 900w"
+          sizes="(max-width: 860px) 100vw, 58vw"
           alt=""
           aria-hidden="true"
           width="900"

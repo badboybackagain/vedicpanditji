@@ -101,6 +101,8 @@ export default function Navbar() {
           >
             <img
               src="/images/vedicpanditji-logo-nav.webp"
+              srcSet="/images/vedicpanditji-logo-nav-1x.webp 130w, /images/vedicpanditji-logo-nav.webp 240w"
+              sizes="(max-width: 768px) 113px, 120px"
               alt={t('nav.logo-alt') || 'VedicPanditji'}
               width="180"
               height="46"
