@@ -8,24 +8,23 @@ export default function WhatsAppBubble() {
   const [isAtFooter, setIsAtFooter] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const footerEl = document.querySelector('footer');
-      if (!footerEl) {
-        setIsAtFooter(false);
-        return;
-      }
-      const rect = footerEl.getBoundingClientRect();
-      // When footer enters the viewport (top of footer is within viewport)
-      setIsAtFooter(rect.top < window.innerHeight);
-    };
+    const footerEl = document.querySelector('footer');
+    if (!footerEl || typeof IntersectionObserver === 'undefined') {
+      setIsAtFooter(false);
+      return;
+    }
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          setIsAtFooter(entries[0].isIntersecting);
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(footerEl);
+    return () => observer.disconnect();
   }, [currentRoute]);
 
   const handleClick = (e) => {

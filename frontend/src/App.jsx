@@ -29,12 +29,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 import { initIdlePrefetch } from './utils/prefetch';
 
-// GSAP
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { animatePageEntrance, initScrollReveals } from './utils/gsapAnimations';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function RouteLoadingFallback() {
   return (
@@ -72,7 +67,7 @@ export default function App() {
     initIdlePrefetch();
   }, []);
 
-  // Trigger smooth GSAP animations on page transition
+  // Trigger smooth scroll reveals on page transition
   useEffect(() => {
     // Reset scroll smoothly on route navigation
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -80,15 +75,9 @@ export default function App() {
     const pageTween = animatePageEntrance(mainRef.current);
     const cleanupScroll = initScrollReveals(mainRef.current);
 
-    // Refresh ScrollTrigger calculations after DOM paint
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 120);
-
     return () => {
-      if (pageTween) pageTween.kill();
+      if (pageTween && pageTween.kill) pageTween.kill();
       if (cleanupScroll) cleanupScroll();
-      clearTimeout(timer);
     };
   }, [currentRoute]);
 

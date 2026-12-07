@@ -1,22 +1,13 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-// Register GSAP plugins safely
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
 /**
- * Check if user prefers reduced motion
+ * Zero-reflow animation helpers using native IntersectionObserver and Web Animations API.
+ * Avoids synchronous layout reads (offsetTop/getBoundingClientRect) and eliminates forced reflows.
  */
+
 export const isReducedMotion = () => {
   if (typeof window === 'undefined') return false;
   return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 };
 
-/**
- * Standard subtle easing and timings
- */
 export const ANIM_CONFIG = {
   duration: 0.5,
   fastDuration: 0.3,
@@ -38,128 +29,70 @@ export const animateNavbarEntrance = () => null;
 export const animateHeroSection = () => null;
 
 /**
- * Attach ScrollTrigger reveals to cards and sections within a container
+ * Attach zero-reflow IntersectionObserver reveals to below-the-fold sections and cards.
  */
 export const initScrollReveals = (scopeRef) => {
-  if (!scopeRef || isReducedMotion()) return () => {};
+  if (!scopeRef || isReducedMotion() || typeof IntersectionObserver === 'undefined') {
+    return () => {};
+  }
 
-  const ctx = gsap.context(() => {
-    // Reveal section headers
-    const headers = scopeRef.querySelectorAll('.section-header');
-    headers.forEach(header => {
-      gsap.fromTo(
-        header,
-        { opacity: 0, y: ANIM_CONFIG.subtleY },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.55,
-          ease: ANIM_CONFIG.ease,
-          scrollTrigger: {
-            trigger: header,
-            start: 'top 88%',
-            toggleActions: 'play none none none'
-          }
+  const targets = scopeRef.querySelectorAll(
+    '.section-header, .grid-2 > *, .grid-3 > *, .grid-4 > *, .counter-grid > *, .how-it-works-grid > *, .media-grid > *, .service-packages-grid > *, .materials-features-grid > *, .samagri-grid > *, .highlights-grid > *, .sitemap-grid > *, .card-premium'
+  );
+
+  if (!targets || targets.length === 0) return () => {};
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        observer.unobserve(el);
+
+        if (typeof el.animate === 'function') {
+          el.animate(
+            [
+              { opacity: 0.85, transform: 'translateY(10px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
         }
-      );
-    });
-
-    // Reveal card grids in staggered batches
-    const cardGrids = scopeRef.querySelectorAll(
-      '.grid-2, .grid-3, .grid-4, .counter-grid, .how-it-works-grid, .media-grid, .service-packages-grid, .materials-features-grid, .samagri-grid, .highlights-grid, .sitemap-grid'
-    );
-    cardGrids.forEach(grid => {
-      const cards = Array.from(grid.children);
-      if (cards.length > 0) {
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: ANIM_CONFIG.subtleY },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            stagger: ANIM_CONFIG.stagger,
-            ease: ANIM_CONFIG.ease,
-            clearProps: 'transform',
-            scrollTrigger: {
-              trigger: grid,
-              start: 'top 86%',
-              toggleActions: 'play none none none'
-            }
-          }
-        );
       }
-    });
+    },
+    { rootMargin: '0px 0px -40px 0px', threshold: 0.05 }
+  );
 
-    // Standalone cards not already part of a recognized grid
-    const standaloneCards = scopeRef.querySelectorAll(
-      '.card-premium:not(.grid-2 > *):not(.grid-3 > *):not(.grid-4 > *):not(.counter-grid > *):not(.how-it-works-grid > *):not(.media-grid > *):not(.service-packages-grid > *)'
-    );
-    standaloneCards.forEach(card => {
-      gsap.fromTo(
-        card,
-        { opacity: 0, y: ANIM_CONFIG.subtleY },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          ease: ANIM_CONFIG.ease,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 88%',
-            toggleActions: 'play none none none'
-          }
-        }
-      );
-    });
+  targets.forEach((el) => observer.observe(el));
 
-    // Gentle reveal for content images (excluding navbar logo)
-    const contentImages = scopeRef.querySelectorAll('img:not(.vp-brand-logo-img)');
-    contentImages.forEach(img => {
-      // If image is inside an already-animated card, skip duplicate trigger
-      if (img.closest('.card-premium')) return;
-      gsap.fromTo(
-        img,
-        { opacity: 0.2 },
-        {
-          opacity: 1,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: img,
-            start: 'top 90%',
-            toggleActions: 'play none none none'
-          }
-        }
-      );
-    });
-  }, scopeRef);
-
-  return () => ctx.revert();
+  return () => observer.disconnect();
 };
 
 /**
- * Animate Booking Modal opening
+ * Animate Booking Modal opening using native Web Animations API (zero forced reflow).
  */
 export const animateModalOpen = (backdropEl, modalEl) => {
-  if (isReducedMotion()) return null;
-  if (!backdropEl || !modalEl) return null;
+  if (isReducedMotion() || !backdropEl || !modalEl) return null;
 
-  const tl = gsap.timeline();
+  try {
+    if (typeof backdropEl.animate === 'function') {
+      backdropEl.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 240,
+        easing: 'ease-out'
+      });
+    }
+    if (typeof modalEl.animate === 'function') {
+      modalEl.animate(
+        [
+          { opacity: 0, transform: 'translateY(14px) scale(0.97)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' }
+        ],
+        { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    }
+  } catch {
+    // Safe fallback when Web Animations API is unavailable
+  }
 
-  tl.fromTo(
-    backdropEl,
-    { opacity: 0 },
-    { opacity: 1, duration: 0.28, ease: 'power2.out' }
-  );
-
-  tl.fromTo(
-    modalEl,
-    { opacity: 0, scale: 0.96, y: 16 },
-    { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: 'power2.out', clearProps: 'transform' },
-    0.05
-  );
-
-  return tl;
+  return null;
 };
