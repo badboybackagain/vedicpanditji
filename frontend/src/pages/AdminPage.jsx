@@ -290,7 +290,7 @@ export default function AdminPage() {
           {/* Brand Logo & Name */}
           <div className="navbar-brand">
             <img
-              src="/images/vedicpanditji-logo.png"
+              src="/images/vedicpanditji-logo-nav.webp"
               alt="VedicPanditji"
               className="navbar-brand-logo"
             />

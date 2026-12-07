@@ -51,7 +51,7 @@ function buildSemanticBody(route, params, data, meta, lang = 'en') {
   const headerHtml = `
     <header class="navbar" style="background:#FFFFFF;border-bottom:1px solid #EAE5D9;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;">
       <a href="${lp('/')}" style="display:flex;align-items:center;text-decoration:none;">
-        <img src="/images/vedicpanditji-logo.png" alt="VedicPanditji" width="180" height="46" style="height:46px;width:auto;max-width:190px;object-fit:contain;display:block;" />
+        <img src="/images/vedicpanditji-logo-nav.webp" alt="VedicPanditji" width="180" height="46" style="height:46px;width:auto;max-width:190px;object-fit:contain;display:block;" />
       </a>
       <nav style="display:flex;gap:20px;font-size:14px;font-weight:500;">
         <a href="${lp('/')}" style="text-decoration:none;color:#1A1613;">${escapeHtml(t('nav.home'))}</a>
@@ -908,7 +908,7 @@ async function run() {
       : [];
     const alternateTags = alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`).join('\n    ');
     const fontLink = lang !== 'en'
-      ? '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />\n'
+      ? '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'" />\n'
       : '';
 
     // Build complete Head tags

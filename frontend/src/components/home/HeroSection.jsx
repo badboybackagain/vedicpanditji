@@ -112,7 +112,7 @@ export default function HeroSection() {
           right: 0,
           bottom: 0,
           width: '58%',
-          backgroundImage: 'url("/images/aesthetic-pooja.jpg")',
+          backgroundImage: 'url("/images/aesthetic-pooja.webp")',
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           backgroundRepeat: 'no-repeat',

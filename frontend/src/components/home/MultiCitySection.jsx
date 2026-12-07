@@ -19,7 +19,7 @@ export default function MultiCitySection() {
       badge: t('home.cities.badge-live-visiting-acharyas'),
       badgeType: 'hybrid',
       description: t('home.cities.bangalore-description'),
-      image: '/images/bangalore-puja.jpg',
+      image: '/images/bangalore-puja.webp',
       links: [
         { title: t('home.cities.link-north-indian-pandit', { city: 'Bangalore' }), slug: 'north-indian-pandit-in-bangalore', tag: t('home.cities.tag-high-demand') },
         { title: t('home.cities.link-griha-pravesh-puja', { city: 'Bangalore' }), slug: 'griha-pravesh-puja-in-bangalore', tag: t('home.cities.tag-most-popular') },
@@ -36,7 +36,7 @@ export default function MultiCitySection() {
       badge: t('home.cities.badge-verified-doorstep-in-person'),
       badgeType: 'confirmed',
       description: t('home.cities.pune-description'),
-      image: '/images/hero-puja.jpg',
+      image: '/images/hero-puja.webp',
       links: [
         { title: t('home.cities.link-north-indian-pandit', { city: 'Pune' }), slug: 'north-indian-pandit-in-pune', tag: t('home.cities.tag-pune-doorstep') },
         { title: t('home.cities.link-bihari-pandit', { city: 'Pune' }), slug: 'bihari-pandit-in-pune', tag: t('home.cities.tag-maithil-bhojpuri') },
@@ -53,7 +53,7 @@ export default function MultiCitySection() {
       badge: t('home.cities.badge-verified-in-person-service'),
       badgeType: 'confirmed',
       description: t('home.cities.mumbai-description'),
-      image: '/images/mandap-altar.jpg',
+      image: '/images/mandap-altar.webp',
       links: [
         { title: t('home.cities.link-north-indian-pandit', { city: 'Mumbai' }), slug: 'north-indian-pandit-in-mumbai', tag: t('home.cities.tag-express-travel') },
         { title: t('home.cities.link-bihari-pandit', { city: 'Mumbai' }), slug: 'bihari-pandit-in-mumbai', tag: t('home.cities.tag-vedic-rituals') },
@@ -70,7 +70,7 @@ export default function MultiCitySection() {
       badge: t('home.cities.badge-visiting-acharyas-live'),
       badgeType: 'hybrid',
       description: t('home.cities.delhi-description'),
-      image: '/images/special-corporate.jpg',
+      image: '/images/special-corporate.webp',
       links: [
         { title: t('home.cities.link-north-indian-pandit', { city: 'Delhi' }), slug: 'north-indian-pandit-in-delhi', tag: t('home.cities.tag-ncr-wide') },
         { title: t('home.cities.link-griha-pravesh-puja', { city: 'Delhi' }), slug: 'griha-pravesh-puja-in-delhi', tag: t('home.cities.tag-popular') },
@@ -87,7 +87,7 @@ export default function MultiCitySection() {
       badge: t('home.cities.badge-live-visiting-pandit'),
       badgeType: 'hybrid',
       description: t('home.cities.hyderabad-description'),
-      image: '/images/category-festival.jpg',
+      image: '/images/category-festival.webp',
       links: [
         { title: t('home.cities.link-north-indian-pandit', { city: 'Hyderabad' }), slug: 'north-indian-pandit-in-hyderabad', tag: t('home.cities.tag-hindi-purohit') },
         { title: t('home.cities.link-griha-pravesh-puja', { city: 'Hyderabad' }), slug: 'griha-pravesh-puja-in-hyderabad', tag: t('home.cities.tag-apartments') },
@@ -104,7 +104,7 @@ export default function MultiCitySection() {
       badge: t('home.cities.badge-live-visiting-acharyas'),
       badgeType: 'hybrid',
       description: t('home.cities.chennai-description'),
-      image: '/images/category-jaap.jpg',
+      image: '/images/category-jaap.webp',
       links: [
         { title: t('home.cities.link-north-indian-pandit', { city: 'Chennai' }), slug: 'north-indian-pandit-in-chennai', tag: t('home.cities.tag-omr-city') },
         { title: t('home.cities.link-griha-pravesh-puja', { city: 'Chennai' }), slug: 'griha-pravesh-puja-in-chennai', tag: t('home.cities.tag-north-rituals') },

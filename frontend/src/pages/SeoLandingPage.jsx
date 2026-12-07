@@ -330,7 +330,7 @@ export default function SeoLandingPage({ slug: propSlug }) {
                     }}
                   >
                     <img
-                      src={svc.image || '/images/hero-puja.jpg'}
+                      src={svc.image || '/images/hero-puja.webp'}
                       alt={svc.name}
                       loading="lazy"
                       decoding="async"

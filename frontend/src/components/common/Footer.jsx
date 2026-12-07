@@ -66,7 +66,7 @@ export default function Footer() {
               title={t('footer.brand-title')}
             >
               <img
-                src="/images/vedicpanditji-logo.png"
+                src="/images/vedicpanditji-logo-nav.webp"
                 alt={t('footer.logo-alt') || 'VedicPanditji'}
                 width="165"
                 height="38"

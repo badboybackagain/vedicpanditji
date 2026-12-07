@@ -126,7 +126,7 @@ export default function AboutUsPage() {
         <div
           className="about-hero-banner"
           style={{
-            background: 'linear-gradient(135deg, rgba(251, 247, 240, 0.95) 0%, rgba(246, 241, 232, 0.92) 100%), url(/images/hero-devotional-bg.jpg) center/cover no-repeat',
+            background: 'linear-gradient(135deg, rgba(251, 247, 240, 0.95) 0%, rgba(246, 241, 232, 0.92) 100%), url(/images/hero-devotional-bg.webp) center/cover no-repeat',
             borderRadius: '24px',
             padding: '52px 44px',
             color: 'var(--text-main)',

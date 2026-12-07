@@ -1,9 +1,40 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+function inlineCriticalCss() {
+  return {
+    name: 'inline-critical-css',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const htmlAsset = bundle['index.html'];
+      if (!htmlAsset) return;
+      let html = typeof htmlAsset.source === 'string'
+        ? htmlAsset.source
+        : Buffer.from(htmlAsset.source).toString('utf8');
+
+      for (const [fileName, asset] of Object.entries(bundle)) {
+        if (fileName.endsWith('.css') && fileName.startsWith('assets/index-')) {
+          const css = typeof asset.source === 'string'
+            ? asset.source
+            : Buffer.from(asset.source).toString('utf8');
+          const escaped = fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const linkRe = new RegExp(`<link\\s+[^>]*href="/${escaped}"[^>]*>`, 'i');
+          if (linkRe.test(html)) {
+            html = html.replace(linkRe, `<style>${css}</style>`);
+            delete bundle[fileName];
+          }
+        }
+      }
+
+      htmlAsset.source = html;
+    }
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), inlineCriticalCss()],
   build: {
     rollupOptions: {
       output: {

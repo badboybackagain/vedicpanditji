@@ -21,7 +21,7 @@ export default function LoginForm({ onLogin }) {
       <div className="admin-login-card">
         <div className="admin-login-header">
           <div className="admin-login-logo">
-            <img src="/images/vedicpanditji-logo.png" alt="VedicPanditji" />
+            <img src="/images/vedicpanditji-logo-nav.webp" alt="VedicPanditji" />
           </div>
           <div className="admin-badge-pill">
             <ShieldCheck size={14} />

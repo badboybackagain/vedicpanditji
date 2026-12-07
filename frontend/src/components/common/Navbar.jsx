@@ -100,7 +100,7 @@ export default function Navbar() {
             title={t('nav.brand-title')}
           >
             <img
-              src="/images/vedicpanditji-logo.png"
+              src="/images/vedicpanditji-logo-nav.webp"
               alt={t('nav.logo-alt') || 'VedicPanditji'}
               width="180"
               height="46"
@@ -215,7 +215,7 @@ export default function Navbar() {
             <div className="vp-drawer-header">
               <div className="vp-brand" onClick={() => handleNavClick('home')}>
                 <img
-                  src="/images/vedicpanditji-logo.png"
+                  src="/images/vedicpanditji-logo-nav.webp"
                   alt={t('nav.logo-alt') || 'VedicPanditji'}
                   width="180"
                   height="46"

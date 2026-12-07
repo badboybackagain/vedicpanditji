@@ -212,7 +212,7 @@ export const SERVICE_CATEGORIES = [
     tagline: 'Auspicious home ceremonies, Griha Pravesh & Satyanarayan Katha',
     icon: 'Flame',
     count: '20 Ceremonies',
-    image: '/images/hero-puja.jpg'
+    image: '/images/hero-puja.webp'
   },
   {
     id: 'havans',
@@ -220,7 +220,7 @@ export const SERVICE_CATEGORIES = [
     tagline: 'Sacred fire Agnihotra rituals with pure samagri and cow ghee',
     icon: 'Sparkles',
     count: '11 Havans',
-    image: '/images/category-havan.jpg'
+    image: '/images/category-havan.webp'
   },
   {
     id: 'jaaps',
@@ -228,7 +228,7 @@ export const SERVICE_CATEGORIES = [
     tagline: 'Maha Mrityunjaya, Gayatri and Navagraha dosha mantra chanting',
     icon: 'BookOpen',
     count: '8 Jaaps',
-    image: '/images/category-jaap.jpg'
+    image: '/images/category-jaap.webp'
   },
   {
     id: 'paths',
@@ -236,7 +236,7 @@ export const SERVICE_CATEGORIES = [
     tagline: 'Sundarkand Path, Ramcharitmanas, Durga Saptashati & Bhagwat Katha',
     icon: 'Scroll',
     count: '6 Paths',
-    image: '/images/category-path.jpg'
+    image: '/images/category-path.webp'
   },
   {
     id: 'shanti-pujas',
@@ -244,7 +244,7 @@ export const SERVICE_CATEGORIES = [
     tagline: 'Vastu Shanti, Gand Mool Nakshatra, Kalsarp and Graha Shanti',
     icon: 'Shield',
     count: '2 Shanti Vidhis',
-    image: '/images/category-shanti.jpg'
+    image: '/images/category-shanti.webp'
   },
   {
     id: 'wedding-services',
@@ -252,7 +252,7 @@ export const SERVICE_CATEGORIES = [
     tagline: 'Complete Vivah Sanskar, Sagai, Haldi & Saptapadi Vedic Vidhi',
     icon: 'Heart',
     count: '7 Sanskars',
-    image: '/images/category-wedding.jpg'
+    image: '/images/category-wedding.webp'
   },
   {
     id: 'bhajans-chowki',
@@ -260,7 +260,7 @@ export const SERVICE_CATEGORIES = [
     tagline: 'Devotional Mata Ki Chowki, Jagran and Bhajan Sandhya setups',
     icon: 'Music',
     count: '2 Chowki Setups',
-    image: '/images/category-bhajan.jpg'
+    image: '/images/category-bhajan.webp'
   },
   {
     id: 'pitru-pujas',
@@ -268,7 +268,7 @@ export const SERVICE_CATEGORIES = [
     tagline: 'Shradh Karma, Tarpan, Pitru Paksha & Narayan Bali rituals',
     icon: 'Sun',
     count: '3 Pitru Rituals',
-    image: '/images/category-pitru.jpg'
+    image: '/images/category-pitru.webp'
   }
 ];
 
@@ -280,25 +280,25 @@ export const getServiceImage = (service) => {
   const cat = service ? service.category : '';
   switch (cat) {
     case 'pujas':
-      return service && service.id === 'griha-pravesh' ? '/images/bangalore-puja.jpg' : '/images/hero-puja.jpg';
+      return service && service.id === 'griha-pravesh' ? '/images/bangalore-puja.webp' : '/images/hero-puja.webp';
     case 'havans':
-      return '/images/category-havan.jpg';
+      return '/images/category-havan.webp';
     case 'jaaps':
-      return '/images/category-jaap.jpg';
+      return '/images/category-jaap.webp';
     case 'paths':
-      return '/images/category-path.jpg';
+      return '/images/category-path.webp';
     case 'shanti-pujas':
-      return '/images/category-shanti.jpg';
+      return '/images/category-shanti.webp';
     case 'festival-pujas':
-      return '/images/category-festival.jpg';
+      return '/images/category-festival.webp';
     case 'wedding-services':
-      return '/images/category-wedding.jpg';
+      return '/images/category-wedding.webp';
     case 'bhajans-chowki':
-      return '/images/category-bhajan.jpg';
+      return '/images/category-bhajan.webp';
     case 'pitru-pujas':
-      return '/images/category-pitru.jpg';
+      return '/images/category-pitru.webp';
     default:
-      return '/images/hero-puja.jpg';
+      return '/images/hero-puja.webp';
   }
 };
 
@@ -370,7 +370,7 @@ export const TEMPLE_SERVICES_DATA = [
     id: 'kashi',
     name: 'Kashi / Varanasi Kshetra',
     state: 'Uttar Pradesh',
-    image: '/images/temple-service.jpg',
+    image: '/images/temple-service.webp',
     rituals: [
       { name: 'Asthi Visarjan at Manikarnika Ghat', price: 6200, advance: 1500 },
       { name: 'Kashi Rudrabhishek at Ganga Ghat', price: 7500, advance: 1800 },
@@ -382,7 +382,7 @@ export const TEMPLE_SERVICES_DATA = [
     id: 'gaya',
     name: 'Gaya Vishnupad Kshetra',
     state: 'Bihar',
-    image: '/images/temple-service.jpg',
+    image: '/images/temple-service.webp',
     rituals: [
       { name: 'Gaya Pinda Daan (Vishnupada, Falgu, Akshaya Vata)', price: 8500, advance: 2000 },
       { name: 'Tripindi Shradh at Gaya', price: 11500, advance: 2500 }
@@ -393,7 +393,7 @@ export const TEMPLE_SERVICES_DATA = [
     id: 'trimbakeshwar',
     name: 'Trimbakeshwar Jyotirlinga',
     state: 'Maharashtra',
-    image: '/images/temple-service.jpg',
+    image: '/images/temple-service.webp',
     rituals: [
       { name: 'Kaal Sarp Dosh Nivarana Pooja', price: 8500, advance: 2000 },
       { name: 'Narayan Nagbali Puja', price: 18500, advance: 4000 },
@@ -405,7 +405,7 @@ export const TEMPLE_SERVICES_DATA = [
     id: 'rameshwaram',
     name: 'Rameswaram Jyotirlinga Kshetra',
     state: 'Tamil Nadu',
-    image: '/images/temple-service.jpg',
+    image: '/images/temple-service.webp',
     rituals: [
       { name: 'Asthi Visarjan at Agni Theertham', price: 6500, advance: 1500 },
       { name: 'Thila Homam at Sethu Karai', price: 9500, advance: 2000 },
@@ -436,7 +436,7 @@ export const PUJA_SAMAGRI_PRODUCTS = [
     price: 950,
     weight: '1.5 kg',
     inStock: true,
-    image: '/images/samagri-thali.jpg',
+    image: '/images/samagri-thali.webp',
     description: 'Contains 54 rare Ayurvedic herbs, guggul, loban, dry jatamansi, nagarmotha, kapoor kachri, and black sesame.'
   },
   {
@@ -446,7 +446,7 @@ export const PUJA_SAMAGRI_PRODUCTS = [
     price: 1450,
     weight: '1 Litre',
     inStock: true,
-    image: '/images/samagri-thali.jpg',
+    image: '/images/samagri-thali.webp',
     description: 'Bilona method prepared pure A2 cow ghee without any artificial preservatives, perfect for sacred havan fires.'
   },
   {
@@ -456,7 +456,7 @@ export const PUJA_SAMAGRI_PRODUCTS = [
     price: 1850,
     weight: '850 grams',
     inStock: true,
-    image: '/images/samagri-thali.jpg',
+    image: '/images/samagri-thali.webp',
     description: 'Pure heavy solid brass Kamakshi lamp crafted by hereditary artisans with intricate Gajalakshmi embossing.'
   },
   {
@@ -466,7 +466,7 @@ export const PUJA_SAMAGRI_PRODUCTS = [
     price: 3200,
     weight: 'Complete Box (35 Items)',
     inStock: true,
-    image: '/images/samagri-thali.jpg',
+    image: '/images/samagri-thali.webp',
     description: 'All-in-one box: Navadhanya, copper kalash, mango leaves, purna kumbha vastram, Ganga jal, Gomutra, and havan kunda.'
   },
   {
@@ -476,7 +476,7 @@ export const PUJA_SAMAGRI_PRODUCTS = [
     price: 1650,
     weight: '24 Essential Items',
     inStock: true,
-    image: '/images/samagri-thali.jpg',
+    image: '/images/samagri-thali.webp',
     description: 'Haldi, Kumkum, Chandan, Yagnopaveetam, Kalash vastram, Gangajal, Supari, and Rangoli colors.'
   }
 ];

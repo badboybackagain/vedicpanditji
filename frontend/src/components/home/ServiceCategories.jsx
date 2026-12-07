@@ -74,7 +74,7 @@ export default function ServiceCategories() {
                   style={{
                     height: '140px',
                     position: 'relative',
-                    backgroundImage: `url(${cat.image || '/images/hero-puja.jpg'})`,
+                    backgroundImage: `url(${cat.image || '/images/hero-puja.webp'})`,
                     backgroundSize: 'cover',
                     backgroundPosition: 'center'
                   }}
